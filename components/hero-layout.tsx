@@ -20,7 +20,7 @@ const welcomeMessages = [
   "RUN",
   "Welcome to my home",
   "Let me out!",
-  "Near Paradise Park, Mt. Hood",
+  "Paradise Park, Mt. Hood",
 ];
 
 interface TypeWriterProps {
@@ -112,7 +112,7 @@ const HeroLayout = () => {
       </div>
 
       {/* About Section */}
-      <section id="about" className={`py-8 ${colors.primary}`}>
+      <section id="about" className="relative z-20 -mt-16 md:-mt-28 pb-8">
         <div className="container mx-auto px-2 max-w-7xl">
            <div className="grid grid-cols-1 md:grid-cols-12 gap-12 relative">
               
