@@ -8,7 +8,6 @@ import Image from 'next/image';
 import NavMenu from "../components/nav_menu";
 import Footer from "@/components/footer";
 import { colors} from '@/app/styles/colors';
-import ForestFireSection from './forest-fire-section';
 import { trackNavigationClick, trackDeviceType } from './google-analytics';
 import { homeNavLinks } from '@/lib/navigation';
 
@@ -21,7 +20,7 @@ const welcomeMessages = [
   "RUN",
   "Welcome to my home",
   "Let me out!",
-  "Hà Giang, Vietnam"
+  "Near Paradise Park, Mt. Hood",
 ];
 
 interface TypeWriterProps {
@@ -63,9 +62,9 @@ const TypeWriter: React.FC<TypeWriterProps> = ({ message, onComplete }) => {
 
   return (
     <div className="relative px-6 py-3 rounded-lg">
-      <div className="text-4xl md:text-6xl font-bold text-black mb-4 font-serif min-h-[80px]">
+      <div className="text-4xl md:text-6xl font-bold text-white mb-4 font-serif min-h-[80px] [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
         {displayText}
-        <span className="inline-block w-[3px] h-8 bg-black ml-1 animate-[blink_1s_ease-in-out_infinite]">
+        <span className="inline-block w-[3px] h-8 bg-white ml-1 animate-[blink_1s_ease-in-out_infinite]">
         </span>
       </div>
     </div>
@@ -219,9 +218,6 @@ const HeroLayout = () => {
       </div>
     </div>
   </section>
-
-  {/* Forest Fires Section */}
-  <ForestFireSection />
 
   {/* Footer */}
   <Footer />
