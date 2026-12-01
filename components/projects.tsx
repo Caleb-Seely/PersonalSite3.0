@@ -107,7 +107,7 @@ const ProjectsPage = () => {
      longDescription: personalSite2Reflection,
      images: [],
      github: "https://github.com/Caleb-Seely/PersonalSite2.0",
-     live: "https://calebseely.netlify.app/",
+     live: "https://v2.calebseely.com/",
      date: new Date('2020-12-31')
    },
    {
@@ -160,12 +160,13 @@ const ProjectsPage = () => {
    },
    {
      id: "personal-site-3",
-     title: "CalebSeely.com",
+     title: "CalebSeely.com (v3)",
      tools: ["AI", "TypeScript", "APIs"],
      shortDescription: "A redesign of my personal website with a focus on style and utility",
      longDescription: personalSite3Reflection,
      images: [],
-     github: "https://github.com/Caleb-Seely/PersonalSite3.0",
+     github: "https://github.com/Caleb-Seely/PersonalSite3.0/tree/v3",
+     live: "https://v3.calebseely.com/",
      date: new Date('2025-2-15')
    },
    {
