@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { GoogleAnalytics } from "../components/google-analytics";
+import ArchiveBanner from "@/components/archive-banner";
 
-
+// v3 archive: Google Analytics removed so the archive doesn't pollute the live site's stats.
 
 // Optimize font loading
 const geistSans = Geist({
@@ -21,13 +21,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Caleb Seely",
-  description: "Building solutions",
-  // Add additional metadata for better SEO
-  metadataBase: new URL('https://calebseely.com'), 
+  title: "Caleb Seely · v3 archive",
+  description: "An archived snapshot of calebseely.com as it looked from February 2025 to December 2026.",
+  metadataBase: new URL('https://calebseely.com'),
+  alternates: {
+    canonical: 'https://calebseely.com',
+  },
   openGraph: {
-    title: "Caleb Seely",
-    description: "Personal website of Caleb Seely - Solutions Developer",
+    title: "Caleb Seely · v3 archive",
+    description: "An archived snapshot of calebseely.com (2025–2026).",
     images: [
       {
         url: '/img/headshot.webp',
@@ -38,14 +40,8 @@ export const metadata: Metadata = {
     ],
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Caleb Seely",
-    description: "Personal website of Caleb Seely - Solutions Developer",
-    images: ['/img/headshot.webp'],
-  },
   robots: {
-    index: true,
+    index: false,
     follow: true,
   },
 };
@@ -58,7 +54,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        
         {/* Favicon configuration */}
         <link rel="manifest" href="/my-favicon/manifest.json" />
         <link rel="icon" type="image/png" sizes="192x192" href="/my-favicon/running-shoe-rotate1.png" />
@@ -66,26 +61,10 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/my-favicon/icon-blue30-32.webp" />
         <link rel="icon" type="image/png" sizes="16x16" href="/my-favicon/running-shoe-rotate1.png" />
         <link rel="apple-touch-icon" href="/my-favicon/apple-icon.png" />
-        
-        {/* Google Analytics */}
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=G-1ZZLC2GJW9`}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-1ZZLC2GJW9');
-            `,
-          }}
-        />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
-        <GoogleAnalytics />
+        <ArchiveBanner />
       </body>
     </html>
   );

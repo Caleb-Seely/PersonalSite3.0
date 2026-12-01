@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Music, Send } from 'lucide-react';
 import Image from "next/image";
 import { trackSpotifyInteraction } from './google-analytics';
@@ -11,88 +11,25 @@ interface CurrentlyPlaying {
   isPlaying?: boolean;
 }
 
+// v3 archive: the live Spotify feed is frozen to this snapshot.
+// Swap in a song (and a local album-art path under /public) to change what the archive shows.
+const ARCHIVED_SNAPSHOT: CurrentlyPlaying = {
+  isPlaying: false,
+  songName: "I'm not playing music right now.",
+  artist: 'Spotify paused',
+  albumArt: '/my-favicon/icon-emerald-30.webp',
+};
+
 const SpotifySection = () => {
   const [songInput, setSongInput] = useState('');
-  const [currentlyPlaying, setCurrentlyPlaying] = useState<CurrentlyPlaying | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const currentlyPlaying: CurrentlyPlaying | null = ARCHIVED_SNAPSHOT;
+  const isLoading = false;
+  const isSubmitting = false;
   const [submitMessage, setSubmitMessage] = useState('');
 
-  // Fetch currently playing song
-  useEffect(() => {
-    const fetchCurrentSong = async () => {
-      try {
-        // Add cache-busting parameters
-        const timestamp = Date.now();
-        const response = await fetch(`/api/spotify/now-playing?t=${timestamp}`, {
-          cache: 'no-cache',
-          headers: {
-            'Cache-Control': 'no-cache',
-            'Pragma': 'no-cache'
-          }
-        });
-        
-        // Check if response is JSON
-        const contentType = response.headers.get('content-type');
-        if (!contentType || !contentType.includes('application/json')) {
-          console.error('Invalid response format from Spotify API');
-          setCurrentlyPlaying({
-            isPlaying: false,
-            songName: "I'm not playing music right now.",
-            artist: 'Spotify paused',
-            albumArt: '/my-favicon/icon-emerald-30.webp'
-          });
-          return;
-        }
-        
-        const data = await response.json();
-        setCurrentlyPlaying(data);
-        
-        if (data && data.songName && !data.error) {
-          trackSpotifyInteraction('currently_playing_view', `${data.songName} - ${data.artist}`);
-        }
-        
-      } catch (error) {
-        console.error('Error fetching current song:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchCurrentSong();
-    const interval = setInterval(fetchCurrentSong, 30000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!songInput.trim()) return;
-
-    setIsSubmitting(true);
-    setSubmitMessage('');
-
-    try {
-      const response = await fetch('/api/spotify/add-song', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ songUrl: songInput }),
-      });
-
-      if (response.ok) {
-        setSubmitMessage('Song added successfully! 🎵');
-        trackSpotifyInteraction('song_submit', songInput);
-        setSongInput('');
-      } else {
-        setSubmitMessage('Failed to add song. Please try again.');
-      }
-    } catch (error) {
-      console.error('Error submitting song:', error);
-      setSubmitMessage('Error submitting song. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    setSubmitMessage('Suggestions are closed. This is an archived version of the site.');
   };
 
   return (
