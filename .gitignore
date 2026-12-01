@@ -23,3 +23,6 @@ secure-approach-290721-201f5d0c9b70.json
 
 # Local Netlify folder
 .netlify
+
+# Local Spotify token (next dev only)
+.spotify-auth.local.json
