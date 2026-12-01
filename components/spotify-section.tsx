@@ -17,17 +17,37 @@ function timeAgo(iso: string): string {
   return days === 1 ? 'yesterday' : `${days} days ago`;
 }
 
-const EqualizerBars = () => (
-  <span className="flex items-end gap-[2px] h-3" aria-hidden="true">
-    {[0, 150, 300].map((delay) => (
-      <span
-        key={delay}
-        className="w-[3px] h-full bg-[#10B981] rounded-sm origin-bottom animate-[eq_900ms_ease-in-out_infinite]"
-        style={{ animationDelay: `${delay}ms` }}
-      />
-    ))}
-  </span>
-);
+const BAR_COUNT = 4;
+const randomLevel = () => 0.2 + Math.random() * 0.8;
+
+// Each tick moves a random subset of bars to a new random height, and the next tick comes
+// after a random delay, so the pattern never repeats. Bars ease between heights with CSS.
+const EqualizerBars = () => {
+  const [levels, setLevels] = useState<number[]>(() => Array.from({ length: BAR_COUNT }, randomLevel));
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      setLevels((prev) => prev.map((level) => (Math.random() < 0.6 ? randomLevel() : level)));
+      timer = setTimeout(tick, 110 + Math.random() * 160);
+    };
+    timer = setTimeout(tick, 120);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <span className="flex items-end gap-[2px] h-3" aria-hidden="true">
+      {levels.map((level, i) => (
+        <span
+          key={i}
+          className="eq-bar w-[3px] h-full bg-[#10B981] rounded-sm origin-bottom transition-transform duration-150 ease-out"
+          style={{ transform: `scaleY(${level})` }}
+        />
+      ))}
+    </span>
+  );
+};
 
 const SpotifySection = () => {
   const [nowPlaying, setNowPlaying] = useState<NowPlaying | null>(null);

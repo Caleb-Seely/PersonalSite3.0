@@ -67,12 +67,7 @@ body {
   50% { opacity: 0; }
 }
 
-/* Equalizer bars on the Spotify "Now playing" card */
-@keyframes eq {
-  0%, 100% { transform: scaleY(0.3); }
-  50% { transform: scaleY(1); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  [class*="animate-[eq"], [class*="animate-[blink"] { animation: none !important; }
+  [class*="animate-[blink"] { animation: none !important; }
+  .eq-bar { transition: none !important; }
 }
