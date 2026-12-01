@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "reviews:candidates": "node --env-file=.env.local scripts/review-candidates.mjs"
   },
   "dependencies": {
     "@google-cloud/storage": "^7.19.0",

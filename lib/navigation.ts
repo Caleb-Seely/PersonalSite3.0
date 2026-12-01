@@ -30,3 +30,4 @@ export const homeNavLinks = baseLinks;
 export const pacingNavLinks = getNavLinks('pacing');
 export const projectsNavLinks = getNavLinks('projects');
 export const placesNavLinks = getNavLinks('places');
+export const cameraclickNavLinks = getNavLinks('cameraclick');

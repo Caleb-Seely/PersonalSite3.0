@@ -67,6 +67,12 @@ body {
   50% { opacity: 0; }
 }
 
+/* Review wall cards entering */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [class*="animate-[blink"] { animation: none !important; }
   .eq-bar { transition: none !important; }
