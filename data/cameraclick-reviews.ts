@@ -1,12 +1,13 @@
-// CameraClick "Wall of Fame & Shame": hand-picked reviews from every source, in one shape.
+// CameraClick reviews page (/cameraclick): hand-picked reviews from every source, in one shape.
 //
 // Adding a review:
 //   1. `npm run reviews:candidates` lists new Google Play + Connect IQ reviews not on the wall yet.
-//   2. Copy the interesting ones in below. Emails get pasted in by hand with source: 'email'.
+//   2. Copy the interesting ones in below. Emails and in-app feedback form answers get pasted
+//      in by hand with source: 'email' or 'feedback'.
 //   3. Never use a real name. `who` is a generic label ("Pixel 8 user"), and strip names
 //      from replies ("Hi Sam," → "Hi,").
 
-export type ReviewSource = 'google-play' | 'connect-iq' | 'email';
+export type ReviewSource = 'google-play' | 'connect-iq' | 'email' | 'feedback';
 export type Verdict = 'fame' | 'shame';
 
 export interface WallReview {
@@ -16,8 +17,8 @@ export interface WallReview {
   verdict: Verdict;
   /** Emails have no rating. */
   stars?: 1 | 2 | 3 | 4 | 5;
-  /** YYYY-MM-DD */
-  date: string;
+  /** YYYY-MM-DD. Optional for emails and feedback form answers. */
+  date?: string;
   /** Generic label, never a name. */
   who: string;
   /** Original wording, typos and all. */
@@ -36,6 +37,7 @@ export const SOURCE_LABELS: Record<ReviewSource, string> = {
   'google-play': 'Google Play',
   'connect-iq': 'Connect IQ',
   email: 'Email',
+  feedback: 'Feedback form',
 };
 
 export const STORE_LINKS = {
@@ -151,27 +153,6 @@ export const WALL_REVIEWS: WallReview[] = [
       'Thanks for your feedback. I replied within a couple of hours (a little later than usual since I was asleep). From what I can see, the app does work correctly on your devices — most issues come down to settings not being enabled. If you respond to my email I can help you more precisely. Salām.',
   },
   {
-    id: 'giq-59568f9c',
-    source: 'connect-iq',
-    verdict: 'shame',
-    stars: 1,
-    date: '2026-01-23',
-    who: 'Connect IQ reviewer',
-    text: 'Rtyyuy',
-    // DRAFT note, written by Claude for the mockup. Rewrite or delete.
-    note: 'Honestly, fair.',
-  },
-  {
-    id: 'giq-1c0bdbf4',
-    source: 'connect-iq',
-    verdict: 'shame',
-    stars: 1,
-    date: '2026-11-20',
-    who: 'Connect IQ reviewer',
-    text: 'Phone app is $6',
-    reply: 'Yes, the phone app required for this is ~$6 USD. Thanks for pointing it out!',
-  },
-  {
     id: 'giq-4d7ba208',
     source: 'connect-iq',
     verdict: 'shame',
@@ -187,6 +168,28 @@ export const WALL_REVIEWS: WallReview[] = [
       "I'm sorry it isn't working for you. The app is used successfully by a lot of people, so a specific setting may be causing the problem. Check out the help documentation",
   },
   {
+    id: 'gp-1776502360992',
+    source: 'google-play',
+    verdict: 'shame',
+    stars: 1,
+    date: '2026-04-18',
+    who: 'Google Play reviewer',
+    text: 'bad',
+    // DRAFT note, written by Claude for the mockup. Rewrite or delete.
+    note: 'Concise. Devastating.',
+  },
+  {
+    id: 'giq-59568f9c',
+    source: 'connect-iq',
+    verdict: 'shame',
+    stars: 1,
+    date: '2026-01-23',
+    who: 'Connect IQ reviewer',
+    text: 'Rtyyuy',
+    // DRAFT note, written by Claude for the mockup. Rewrite or delete.
+    note: 'Honestly, fair.',
+  },
+  {
     id: 'giq-88cb4409',
     source: 'connect-iq',
     verdict: 'shame',
@@ -196,17 +199,6 @@ export const WALL_REVIEWS: WallReview[] = [
     text: 'Almost £6 for the actual andtoid app to make this even work and NO TRIAL.. yeah no.. Camera Opus is far cheaper and has far far more control even though you use a dedicated camera app on the phone.',
     reply:
       "Yes — the Android app is paid, and there isn't a trial. That's a deliberate choice, not an oversight. Supporting modern Android devices, accessibility services, camera apps, and ongoing OS updates takes real, ongoing work, and pricing reflects that. … If Camera Opus better fits your needs or budget, that's completely valid — different apps serve different priorities.",
-  },
-  {
-    id: 'giq-03fc3c39',
-    source: 'connect-iq',
-    verdict: 'shame',
-    stars: 1,
-    date: '2026-01-05',
-    who: 'Connect IQ reviewer',
-    text: 'Free on the Watch, but when you want use that garbage app, you must download an other app which, what a coincidence, is payement. Becarefull, this Garmin app is the same scam than "camera remote widget" & "camera remote watch" !',
-    reply:
-      "This is not a “scam,” and it's not the same as the apps mentioned here. This app triggers the camera app you already use on your phone rather than forcing you into a separate or limited camera experience — which is a major reason many users choose it. If you're looking for a completely free solution, this likely isn't the right app — and that's okay.",
   },
   {
     id: 'gp-1778681337809',
@@ -229,14 +221,54 @@ export const WALL_REVIEWS: WallReview[] = [
       "You're right that a quick setup and a couple of permissions are needed. These are what allow the app to work as a camera remote, offering more convenience than a basic button, all without any extra hardware to buy or carry around. … When it comes to screen mirroring, that's a great point! I designed the app specifically for Garmin watches, and unfortunately, the hardware on most models doesn't support good live previews.",
   },
   {
-    id: 'gp-1776502360992',
-    source: 'google-play',
+    id: 'giq-03fc3c39',
+    source: 'connect-iq',
     verdict: 'shame',
     stars: 1,
-    date: '2026-04-18',
-    who: 'Google Play reviewer',
-    text: 'bad',
-    // DRAFT note, written by Claude for the mockup. Rewrite or delete.
-    note: 'Concise. Devastating.',
+    date: '2026-01-05',
+    who: 'Connect IQ reviewer',
+    text: 'Free on the Watch, but when you want use that garbage app, you must download an other app which, what a coincidence, is payement. Becarefull, this Garmin app is the same scam than "camera remote widget" & "camera remote watch" !',
+    reply:
+      "This is not a “scam,” and it's not the same as the apps mentioned here. This app triggers the camera app you already use on your phone rather than forcing you into a separate or limited camera experience — which is a major reason many users choose it. If you're looking for a completely free solution, this likely isn't the right app — and that's okay.",
+  },
+  // ───────────── Emails & feedback form ─────────────
+  {
+    id: 'email-fenix7x-multi-button',
+    source: 'email',
+    verdict: 'fame',
+    who: 'Fenix 7X + Pixel 8 Pro user',
+    text: `TLDR: Everything working great thanks for this awesome app, feature suggestion see below ✌🏼
+
+Hi Caleb,
+
+first of all, you're an absolute legend for building this app - I can only imagine how much annoying and unexpected stuff you had to go through to get everything working (fellow CS graduate here)! :)
+Really well thought out features, like opening the watch app from the phone. Admittedly a bit annoying to set everything up but hey it is what it is. Working great on my Fenix 7X and Google Pixel 8 Pro.
+
+…
+
+All the best from Germany`,
+  },
+  {
+    id: 'feedback-setup-guide',
+    source: 'feedback',
+    verdict: 'fame',
+    who: 'CameraClick user',
+    text: "It's working. Nice help & setup guide.",
+  },
+  {
+    id: 'feedback-one-second-delay',
+    source: 'feedback',
+    verdict: 'shame',
+    who: 'CameraClick user',
+    text: `Photos delayed by 1 second. There is no delay required.
+
+Can I contact you with follow-up questions? "Of course, I would like this fixed 🤞"`,
+  },
+  {
+    id: 'email-fenix8-refund',
+    source: 'email',
+    verdict: 'shame',
+    who: 'Fenix 8 user',
+    text: 'Terrible app. I want something that lets me see on Garmin Fenix 8 watch what rhe camera on phone is seeing. An app just to trigger photos is less than useful. I can just say "cheese" for same effect. Please refund $$.',
   },
 ];

@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronRight, Github } from 'lucide-react';
+import { ChevronRight, Github, MessageSquareQuote } from 'lucide-react';
+import Link from 'next/link';
 import Image from "next/image";
 import InteractiveConstellation from './twinkleStars';
 import { personalSite3Reflection } from './reflections/personalSite3';
@@ -30,6 +31,8 @@ interface Project {
   date: Date;
   github?: string;
   live?: string;
+  /** An internal page of user reviews. */
+  reviews?: string;
 }
 
 const ProjectsPage = () => {
@@ -198,6 +201,7 @@ const ProjectsPage = () => {
       images: [],
       live: "https://play.google.com/store/apps/details?id=com.garmin.android.apps.camera.click.comm",
       github: "https://github.com/Caleb-Seely/GarminRemoteV2",
+      reviews: "/cameraclick",
       date: new Date('2025-4-1')
     }
  ];
@@ -376,6 +380,16 @@ const ProjectsPage = () => {
           >
             <span>Live Demo</span>
           </button>
+        )}
+        {selectedProject.reviews && (
+          <Link
+            href={selectedProject.reviews}
+            onClick={() => trackEvent('reviews_click', 'projects', selectedProject.title)}
+            className="flex items-center gap-2 text-[#8DB7F5] hover:text-[#10B981]"
+          >
+            <MessageSquareQuote size={20} />
+            <span>Reviews</span>
+          </Link>
         )}
       </div>
 

@@ -1,4 +1,4 @@
-// Lists CameraClick reviews that aren't on the Wall of Fame & Shame yet, and prints
+// Lists CameraClick reviews that aren't on the reviews page yet, and prints
 // fresh RATING_TOTALS for data/cameraclick-reviews.ts.
 //
 //   npm run reviews:candidates                 # new reviews with text
