@@ -124,10 +124,10 @@ const HeroLayout = () => {
           <div className="relative h-64 md:h-full py-8 md:py-0">
              <div className="absolute inset-0">
              <Image 
-             src="/img/headshot.webp" 
+             src="/img/headshot-v4.webp" 
                 alt="Headshot" 
                 fill
-                style={{ objectFit: 'cover', objectPosition: 'center' }}
+                style={{ objectFit: 'cover', objectPosition: 'center 15%' }}
              />
              </div>
           </div>

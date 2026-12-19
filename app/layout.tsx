@@ -31,9 +31,9 @@ export const metadata: Metadata = {
     description: "Personal website of Caleb Seely - Solutions Developer",
     images: [
       {
-        url: '/img/headshot.webp',
-        width: 1200,
-        height: 630,
+        url: '/img/headshot-v4.webp',
+        width: 600,
+        height: 600,
         alt: 'Caleb Seely'
       }
     ],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Caleb Seely",
     description: "Personal website of Caleb Seely - Solutions Developer",
-    images: ['/img/headshot.webp'],
+    images: ['/img/headshot-v4.webp'],
   },
   robots: {
     index: true,
