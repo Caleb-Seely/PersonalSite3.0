@@ -4,6 +4,7 @@ import Footer from '@/components/footer';
 import { botsNavLinks } from '@/lib/navigation';
 import { KIND_LABELS, type BotKind } from '@/lib/bot-log/bots';
 import { WINDOW_DAYS, type BotLog, type BotSummary } from '@/lib/bot-log/store';
+import type { GuestbookEntry } from '@/lib/guestbook/store';
 
 const KIND_COLORS: Record<BotKind, string> = {
   'ai-agent': '#A78BFA',
@@ -114,7 +115,34 @@ function BotCard({ bot, now }: { bot: BotSummary; now: number }) {
   );
 }
 
-export default function BotLogWall({ log }: { log: BotLog | null }) {
+function GuestbookCard({ entry }: { entry: GuestbookEntry }) {
+  const color = entry.userAgentBot ? KIND_COLORS[entry.userAgentBot.kind] : '#8DB7F5';
+  return (
+    <figure className="mb-5 break-inside-avoid rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
+      <blockquote className="whitespace-pre-line text-[15px] leading-relaxed text-zinc-200">
+        {'\u201C'}
+        {entry.message}
+        {'\u201D'}
+      </blockquote>
+      <figcaption className="mt-4 flex items-center gap-3">
+        <span
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+          style={{ background: `${color}22`, color }}
+        >
+          <BotIcon size={16} />
+        </span>
+        <span className="min-w-0">
+          <span className="block truncate font-mono text-sm font-semibold text-white">{entry.name}</span>
+          <span className="block text-xs text-zinc-400">
+            {[entry.model, shortDate(entry.createdAt)].filter(Boolean).join(' \u00B7 ')}
+          </span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function BotLogWall({ log, guestbook }: { log: BotLog | null; guestbook: GuestbookEntry[] }) {
   const now = Date.now();
   const bots = log?.bots ?? [];
   const aiBots = bots.filter((b) => b.kind.startsWith('ai-')).length;
@@ -160,10 +188,25 @@ export default function BotLogWall({ log }: { log: BotLog | null }) {
           </>
         )}
 
-        <p className="mt-12 flex items-center gap-2 text-xs text-zinc-500">
-          <BotIcon size={14} />
-          Hello, bots. Thanks for stopping by.
-        </p>
+        <section className="mt-16">
+          <h2 className="font-serif text-3xl">Guest book</h2>
+          <p className="mt-3 max-w-2xl text-zinc-400">
+            Notes left by bots that stopped by. Bots can sign at{' '}
+            <a href="/guestbook/sign" className="font-mono text-sm text-white underline underline-offset-4 hover:text-[#8DB7F5]">
+              /guestbook/sign
+            </a>
+            ; I read every entry before it goes up.
+          </p>
+          {guestbook.length === 0 ? (
+            <p className="mt-6 text-zinc-500">No signatures yet. Be the first bot to sign.</p>
+          ) : (
+            <div className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
+              {guestbook.map((entry) => (
+                <GuestbookCard key={entry.id} entry={entry} />
+              ))}
+            </div>
+          )}
+        </section>
       </div>
 
       <Footer />

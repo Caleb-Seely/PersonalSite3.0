@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { GoogleAnalytics } from "../components/google-analytics";
+import BotInvitation from "../components/bot-invitation";
 
 
 
@@ -66,6 +67,7 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/my-favicon/icon-blue30-32.webp" />
         <link rel="icon" type="image/png" sizes="16x16" href="/my-favicon/running-shoe-rotate1.png" />
         <link rel="apple-touch-icon" href="/my-favicon/apple-icon.png" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
         
         {/* Google Analytics */}
         <script
@@ -85,6 +87,7 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
+        <BotInvitation />
         <GoogleAnalytics />
       </body>
     </html>

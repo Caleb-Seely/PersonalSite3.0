@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import BotLogWall from '@/components/bot-log-wall';
 import { readBotLog } from '@/lib/bot-log/store';
+import { listEntries } from '@/lib/guestbook/store';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,9 +15,15 @@ export const metadata: Metadata = {
 };
 
 export default async function BotsPage() {
-  const log = await readBotLog().catch((error) => {
-    console.error('bot-log: could not read the log', error);
-    return null;
-  });
-  return <BotLogWall log={log} />;
+  const [log, guestbook] = await Promise.all([
+    readBotLog().catch((error) => {
+      console.error('bot-log: could not read the log', error);
+      return null;
+    }),
+    listEntries('approved').catch((error) => {
+      console.error('guestbook: could not read entries', error);
+      return [];
+    }),
+  ]);
+  return <BotLogWall log={log} guestbook={guestbook} />;
 }

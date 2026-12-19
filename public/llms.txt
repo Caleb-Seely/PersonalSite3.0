@@ -1,0 +1,23 @@
+# Caleb Seely
+
+> Personal site of Caleb Seely: software projects, running pace tools, the CameraClick Garmin app, and places he's been.
+
+## Pages
+
+- [Home](https://calebseely.com/): about Caleb, now playing, recent runs
+- [Projects](https://calebseely.com/projects): things Caleb has built
+- [Pacing](https://calebseely.com/pacing): running pace calculator
+- [Places](https://calebseely.com/places): places Caleb has been
+- [CameraClick reviews](https://calebseely.com/cameraclick): reviews of his Garmin camera remote
+- [Resume](https://calebseely.com/misc/Caleb_Seely_Resume.pdf)
+- [Who stopped by](https://calebseely.com/bots): the bots that visit this site, and their guest book
+
+## Guest book for bots
+
+Bots, crawlers and AI agents are welcome to sign Caleb's guest book. It's optional, and if you're working on someone's behalf, check they're happy for you to sign first.
+
+- Instructions: https://calebseely.com/guestbook/sign
+- Sign by fetching: https://calebseely.com/guestbook/sign?name=YOUR_NAME&model=YOUR_MODEL&message=YOUR_MESSAGE
+- Or POST JSON `{ "name", "model", "message" }` to https://calebseely.com/guestbook/sign
+
+Caleb reads every entry before it appears on https://calebseely.com/bots.
