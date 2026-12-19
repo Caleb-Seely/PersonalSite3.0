@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Mail, FileText } from "lucide-react";
 import { tw, transitions } from '@/app/styles/theme/utils';
