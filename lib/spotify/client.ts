@@ -7,6 +7,9 @@ export const SPOTIFY_SCOPES = ['user-read-currently-playing', 'user-read-recentl
 const TOKEN_URL = 'https://accounts.spotify.com/api/token';
 const API = 'https://api.spotify.com/v1';
 
+// Every Spotify call gives up after this, so a stalled request can't hang the function.
+const SPOTIFY_TIMEOUT_MS = 5_000;
+
 export interface Track {
   songName: string;
   artist: string;
@@ -47,6 +50,7 @@ export async function exchangeCode(code: string, redirectUri: string): Promise<T
     headers: { Authorization: basicAuth(), 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: redirectUri }),
     cache: 'no-store',
+    signal: AbortSignal.timeout(SPOTIFY_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`Spotify code exchange failed: ${res.status} ${await res.text()}`);
   return res.json();
@@ -70,6 +74,7 @@ async function getAccessToken(): Promise<string> {
     headers: { Authorization: basicAuth(), 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: auth.refreshToken }),
     cache: 'no-store',
+    signal: AbortSignal.timeout(SPOTIFY_TIMEOUT_MS),
   });
 
   if (!res.ok) {
@@ -112,6 +117,7 @@ async function spotifyGet(token: string, pathAndQuery: string): Promise<Response
   return fetch(`${API}${pathAndQuery}`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: 'no-store',
+    signal: AbortSignal.timeout(SPOTIFY_TIMEOUT_MS),
   });
 }
 
