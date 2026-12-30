@@ -124,7 +124,7 @@ const HeroLayout = () => {
                 Rooted in Portland. Always chasing the next adventure.
               </p>
               <p className="mt-2 text-sm md:text-base text-zinc-300 [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
-                Software engineer and runner, collecting as many experience tokens as I can.
+                Building solutions with software and collecting life tokens along the way.
               </p>
             </div>
           </div>
