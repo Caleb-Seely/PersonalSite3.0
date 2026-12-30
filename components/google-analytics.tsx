@@ -69,7 +69,7 @@ export const trackStravaInteraction = (action: 'widget_view' | 'activity_load' |
   trackEvent(action, 'strava_integration', activityName)
 }
 
-export const trackNavigationClick = (destination: string, source: 'nav_menu' | 'hero_cards' | 'footer') => {
+export const trackNavigationClick = (destination: string, source: 'nav_menu' | 'home_doorways' | 'footer') => {
   trackEvent('click', 'navigation', `${source}_to_${destination}`)
 }
 

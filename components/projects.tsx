@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronRight, Github } from 'lucide-react';
+import { ChevronRight, Github, MessageSquareQuote } from 'lucide-react';
+import Link from 'next/link';
 import Image from "next/image";
 import InteractiveConstellation from './twinkleStars';
 import { personalSite3Reflection } from './reflections/personalSite3';
@@ -30,6 +31,8 @@ interface Project {
   date: Date;
   github?: string;
   live?: string;
+  /** An internal page of user reviews. */
+  reviews?: string;
 }
 
 const ProjectsPage = () => {
@@ -107,7 +110,7 @@ const ProjectsPage = () => {
      longDescription: personalSite2Reflection,
      images: [],
      github: "https://github.com/Caleb-Seely/PersonalSite2.0",
-     live: "https://calebseely.netlify.app/",
+     live: "https://v2.calebseely.com/",
      date: new Date('2020-12-31')
    },
    {
@@ -160,12 +163,13 @@ const ProjectsPage = () => {
    },
    {
      id: "personal-site-3",
-     title: "CalebSeely.com",
+     title: "CalebSeely.com (v3)",
      tools: ["AI", "TypeScript", "APIs"],
      shortDescription: "A redesign of my personal website with a focus on style and utility",
      longDescription: personalSite3Reflection,
      images: [],
-     github: "https://github.com/Caleb-Seely/PersonalSite3.0",
+     github: "https://github.com/Caleb-Seely/PersonalSite3.0/tree/v3",
+     live: "https://v3.calebseely.com/",
      date: new Date('2025-2-15')
    },
    {
@@ -189,7 +193,7 @@ const ProjectsPage = () => {
       date: new Date('2026-2-08')
     },
    {
-      id: "cameracliick",
+      id: "cameraclick",
       title: "CameraClick Apps",
       tools: ["AI", "Kotlin", "Monkey C"],
       shortDescription: "Native camera control, wirelessly triggered from your wrist",
@@ -197,10 +201,22 @@ const ProjectsPage = () => {
       images: [],
       live: "https://play.google.com/store/apps/details?id=com.garmin.android.apps.camera.click.comm",
       github: "https://github.com/Caleb-Seely/GarminRemoteV2",
+      reviews: "/cameraclick",
       date: new Date('2025-4-1')
     }
  ];
  
+  // Open a project's popup straight from a link like /projects#team-splits (the home page
+  // uses these). The hash is dropped right away so a reload after closing doesn't reopen it.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const project = id && projects.find((p) => p.id === id);
+    if (!project) return;
+    setSelectedProject(project);
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Sort projects by date (newest first)
   const sortedProjects = [...projects].sort((a, b) => b.date.getTime() - a.date.getTime());
 
@@ -375,6 +391,16 @@ const ProjectsPage = () => {
           >
             <span>Live Demo</span>
           </button>
+        )}
+        {selectedProject.reviews && (
+          <Link
+            href={selectedProject.reviews}
+            onClick={() => trackEvent('reviews_click', 'projects', selectedProject.title)}
+            className="flex items-center gap-2 text-[#8DB7F5] hover:text-[#10B981]"
+          >
+            <MessageSquareQuote size={20} />
+            <span>Reviews</span>
+          </Link>
         )}
       </div>
 

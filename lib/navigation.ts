@@ -8,7 +8,6 @@ export interface NavLink {
 const baseLinks: NavLink[] = [
   { href: "/pacing", label: "Pacing" },
   { href: "/projects", label: "Projects" },
-  { href: "/places", label: "Places" },
   { href: "/misc/Caleb_Seely_Resume.pdf", label: "Resume", target: "_blank", rel: "noopener noreferrer" },
 ];
 
@@ -30,3 +29,5 @@ export const homeNavLinks = baseLinks;
 export const pacingNavLinks = getNavLinks('pacing');
 export const projectsNavLinks = getNavLinks('projects');
 export const placesNavLinks = getNavLinks('places');
+export const cameraclickNavLinks = getNavLinks('cameraclick');
+export const botsNavLinks = getNavLinks('bots');

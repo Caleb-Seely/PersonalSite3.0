@@ -9,50 +9,15 @@ import NavMenu from "../components/nav_menu";
 import Footer from "@/components/footer";
 import { colors } from '@/app/styles/colors';
 import { pacingNavLinks } from '@/lib/navigation';
+import { RUNNING_TIMES } from '@/data/running-times';
+import { useStopwatch, timeToSeconds, secondsToTimeString, formatTimeForDisplay } from '@/lib/use-stopwatch';
 
 const RunningTimesDisplay = () => {
-  const runningData = [
-    { distance: '100m', meters: 100, time: "00:00:12.91", showButton: true, label: '100m' },
-    { distance: '200m', meters: 200, time: "00:00:25.06", showButton: false },
-    { distance: '400m', meters: 400, time: "00:00:52.51", showButton: true, label: '400m' },
-    { distance: '800m', meters: 800, time: "00:01:52.62", showButton: true, label: '800m' },
-    { distance: '1500m', meters: 1500, time: "00:03:51.58", showButton: true, label: '1500m' },
-    { distance: '3000m', meters: 3000, time: "00:08:47.91", showButton: true, label: '3k' },
-    { distance: '5000m', meters: 5000, time: "00:15:47.00", showButton: true, label: '5K' },
-    { distance: '8000m', meters: 8000, time: "00:24:39.00", showButton: true, label: '8k' },
-    { distance: '10000m', meters: 10000, time: "00:32:40.60", showButton: true, label: '10K' },
-    { distance: 'a half marathon', meters: 21097.5, time: "01:14:47.00", showButton: true, label: 'Half' },
-    { distance: 'a marathon', meters: 42195, time: "02:37:41.00", showButton: true, label: 'Full' }
-  ];
+  const runningData = RUNNING_TIMES;
 
   const [currentDistance, setCurrentDistance] = useState<number | null>(null);
-  const [displayTime, setDisplayTime] = useState('00:00:00.00');
+  const { displayTime, animateToTime } = useStopwatch();
   const [isExpanded, setIsExpanded] = useState(false);
-
-  // Utility functions with added type annotations
-  const timeToSeconds = (timeStr: string): number => {
-    const [hours, minutes, seconds] = timeStr.split(':');
-    return parseFloat(hours) * 3600 + parseFloat(minutes) * 60 + parseFloat(seconds);
-  };
-
-  const secondsToTimeString = (totalSeconds: number): string => {
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toFixed(2).padStart(5, '0')}`;
-  };
-
-  const formatTimeForDisplay = (timeStr: string): string => {
-    if (!timeStr) return '';
-    const [hours, minutes, seconds] = timeStr.split(':');
-    if (hours === "00") {
-      if (minutes === "00") {
-        return parseFloat(seconds).toFixed(2);
-      }
-      return `${parseInt(minutes)}:${parseFloat(seconds).toFixed(2).padStart(5, '0')}`;
-    }
-    return timeStr;
-  };
 
   const interpolateTime = (distance: number): string => {
     let lower = runningData[0];
@@ -73,32 +38,6 @@ const RunningTimesDisplay = () => {
     const interpolatedSeconds = lowerSeconds + (upperSeconds - lowerSeconds) * ratio;
     
     return secondsToTimeString(interpolatedSeconds);
-  };
-
-  // Easing function for smoother animation
-  const easeOutCubic = (t: number): number => 1 - Math.pow(1 - t, 3);
-
-  const animateToTime = (targetTime: string, duration = 1500): void => {
-    const startSeconds = timeToSeconds(displayTime || "00:00:00.00");
-    const endSeconds = timeToSeconds(targetTime);
-    const startTimestamp = Date.now();
-
-    const updateNumber = () => {
-      const currentTime = Date.now();
-      const elapsed = currentTime - startTimestamp;
-      const linearProgress = Math.min(elapsed / duration, 1);
-      const progress = easeOutCubic(linearProgress);
-
-      if (linearProgress < 1) {
-        const currentSeconds = startSeconds + (endSeconds - startSeconds) * progress;
-        setDisplayTime(secondsToTimeString(currentSeconds));
-        requestAnimationFrame(updateNumber);
-      } else {
-        setDisplayTime(targetTime);
-      }
-    };
-
-    requestAnimationFrame(updateNumber);
   };
 
   const handleSliderChange = (newValue: number[]): void => {

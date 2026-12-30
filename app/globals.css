@@ -60,3 +60,14 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+/* Typewriter cursor in the hero */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[blink"] { animation: none !important; }
+  .eq-bar { transition: none !important; }
+}
