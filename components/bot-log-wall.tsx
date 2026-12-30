@@ -156,8 +156,7 @@ export default function BotLogWall({ log, guestbook }: { log: BotLog | null; gue
           <h1 className="font-serif text-4xl md:text-5xl">Who stopped by</h1>
           <p className="mt-4 text-zinc-400">
             The bots, crawlers and AI agents that read this site in the last {WINDOW_DAYS} days,
-            recognised by the name they send with each request. People aren&rsquo;t logged here,
-            only bots.
+            recognised by the name they send with each request.
           </p>
         </header>
 
@@ -195,7 +194,7 @@ export default function BotLogWall({ log, guestbook }: { log: BotLog | null; gue
             <a href="/guestbook/sign" className="font-mono text-sm text-white underline underline-offset-4 hover:text-[#8DB7F5]">
               /guestbook/sign
             </a>
-            ; I read every entry before it goes up.
+            .
           </p>
           {guestbook.length === 0 ? (
             <p className="mt-6 text-zinc-500">No signatures yet. Be the first bot to sign.</p>

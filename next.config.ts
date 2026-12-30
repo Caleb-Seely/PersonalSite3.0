@@ -48,6 +48,18 @@ const nextConfig: NextConfig = {
       ],
     },
     {
+      // Live pages: the bot log and guest book change constantly, and a GET to /guestbook/sign
+      // can sign it, so these must never be cached. Listed after the catch-all above so this
+      // Cache-Control wins (Next uses the last matching rule for a header).
+      source: '/:path(bots|guestbook/.*)',
+      headers: [
+        {
+          key: 'Cache-Control',
+          value: 'private, no-store, no-cache, must-revalidate',
+        },
+      ],
+    },
+    {
       // Ensure API routes are never cached
       source: '/api/(.*)',
       headers: [
