@@ -51,8 +51,8 @@ const ReviewStrip = () => {
         className="min-w-0 flex-1 transition-opacity ease-out"
         style={{ opacity: visible ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
       >
-        {/* Always exactly two lines tall, longer quotes end in an ellipsis, so rotating never moves the page. */}
-        <blockquote className="font-serif text-lg md:text-xl text-white leading-snug line-clamp-2 h-[2.75em]">
+        {/* One line, always: longer quotes end in an ellipsis, so rotating never moves the page. */}
+        <blockquote className="truncate font-serif text-lg md:text-xl text-white leading-snug">
           &ldquo;{review.pullQuote}&rdquo;
         </blockquote>
         <figcaption className="mt-2 truncate text-sm text-zinc-500">
