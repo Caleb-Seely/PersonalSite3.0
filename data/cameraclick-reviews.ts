@@ -31,6 +31,8 @@ export interface WallReview {
   replyTranslation?: string;
   /** My one-liner for the wall. */
   note?: string;
+  /** A short excerpt, word for word ("…" marks a cut), for the rotating quote strip on the home page. */
+  pullQuote?: string;
 }
 
 export const SOURCE_LABELS: Record<ReviewSource, string> = {
@@ -65,6 +67,7 @@ export const WALL_REVIEWS: WallReview[] = [
     date: '2026-07-27',
     who: 'Xperia + Instinct 2X user',
     text: "Holy cow, it actually worked with Xperia's Photography Pro and Instinct 2X!",
+    pullQuote: "Holy cow, it actually worked with Xperia's Photography Pro and Instinct 2X!",
   },
   {
     id: 'giq-edde88a4',
@@ -86,6 +89,7 @@ export const WALL_REVIEWS: WallReview[] = [
     date: '2025-07-28',
     who: 'Connect IQ reviewer',
     text: 'Love this idea! Apps work great and super easy to connect Android app with Garmin app. Tested it out on a trip recently and so fun for group photos or solo/couple shots out in nature and hiking - never have to ask someone to take a photo again!!',
+    pullQuote: '…so fun for group photos or solo/couple shots out in nature and hiking - never have to ask someone to take a photo again!!',
     reply: "Thanks for the feedback! I'm glad I could help remotely capture some of life's most memorable moments. -Caleb",
   },
   {
@@ -96,6 +100,7 @@ export const WALL_REVIEWS: WallReview[] = [
     date: '2025-11-12',
     who: 'Forerunner 965 + Galaxy S25 Ultra user',
     text: 'Finally! A fully functional camera shutter that actually works with native camera. I am using FR965 and Samsung S25U, this apps works flawlessly. Need to install paid companion apps for android. Thanks you dev!',
+    pullQuote: 'Finally! A fully functional camera shutter that actually works with native camera.',
     reply: "Thanks so much for the kind words! I'm thrilled to hear it's working flawlessly on your FR965 and S25U. Your feedback really helps other users know what to expect. Enjoy capturing great shots! — Caleb",
   },
   {
@@ -106,6 +111,7 @@ export const WALL_REVIEWS: WallReview[] = [
     date: '2025-09-02',
     who: 'Fenix 8 + Pixel 9 user',
     text: "Working perfectly on my Fenix 8 and Pixel 9 XL... Finally an app for taking pictures with the default camera!\n\nFor the ones asking for a count down, just set up the count down on the phone camera and done! That's what I do.",
+    pullQuote: 'Working perfectly on my Fenix 8 and Pixel 9 XL... Finally an app for taking pictures with the default camera!',
     reply: "Love to hear it! And great tip — since the app uses your phone's default camera, setting the countdown directly in the camera app is the best way to get that feature. Appreciate you sharing it with others!",
   },
   {
@@ -128,6 +134,7 @@ export const WALL_REVIEWS: WallReview[] = [
     date: '2026-11-29',
     who: 'Connect IQ reviewer',
     text: 'Works better than any free or paid options. Works around many of the limitations of BLE tech by leveraging accessibility functions. Very intuitive.',
+    pullQuote: 'Works better than any free or paid options. … Very intuitive.',
   },
   {
     id: 'gp-1783463121204',

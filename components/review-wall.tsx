@@ -82,14 +82,15 @@ export default function ReviewWall() {
         <header className="mb-10 max-w-2xl">
           <h1 className="font-serif text-4xl md:text-5xl">Reviews</h1>
           <p className="mt-4 text-zinc-400">
-            Real reviews of CameraClick, my Garmin camera remote. Want a
-            spot? Leave one on{' '}
+            Real reviews of CameraClick.
+            <br />
+            Find it on{' '}
             <a href={STORE_LINKS.googlePlay} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:text-[#8DB7F5]">
               Google Play
             </a>{' '}
-            or the{' '}
+            and{' '}
             <a href={STORE_LINKS.connectIq} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:text-[#8DB7F5]">
-              Connect IQ store
+              Garmin Connect
             </a>
             .
           </p>

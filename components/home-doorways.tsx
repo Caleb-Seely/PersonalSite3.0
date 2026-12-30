@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import SpotifySection from './spotify-section';
+import ReviewStrip from './review-strip';
 import { trackNavigationClick } from './google-analytics';
 import { RUNNING_TIMES } from '@/data/running-times';
 import { useStopwatch, formatTimeForDisplay } from '@/lib/use-stopwatch';
@@ -115,6 +116,7 @@ const HomeDoorways = () => (
         <PacingDoor />
         <ProjectsDoor />
       </div>
+      <ReviewStrip />
     </div>
   </section>
 );
