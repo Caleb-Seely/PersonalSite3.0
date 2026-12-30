@@ -3,7 +3,7 @@
 // Production: Netlify Blobs (site-wide store), written by /api/spotify/callback whenever
 // you reconnect, so fixing a revoked token never needs an env-var edit or a redeploy.
 // Local dev (`next dev`, no Netlify context): a gitignored JSON file in the project root.
-// Last resort: the SPOTIFY_REFRESH_TOKEN env var, from before this store existed.
+// There's no other source: if neither has a token, reconnect at /api/spotify/connect.
 import { getStore } from '@netlify/blobs';
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -52,8 +52,7 @@ export async function readSpotifyAuth(): Promise<SpotifyAuth | null> {
       )) as SpotifyAuth | null;
       if (saved?.refreshToken) return saved;
     } catch (error) {
-      // Fall through to the env token rather than failing the whole lookup.
-      console.error('[spotify] token store read failed, falling back to SPOTIFY_REFRESH_TOKEN:', error);
+      console.error('[spotify] token store read failed:', error);
     }
   } else if (isDev) {
     try {
@@ -64,8 +63,7 @@ export async function readSpotifyAuth(): Promise<SpotifyAuth | null> {
     }
   }
 
-  const envToken = process.env.SPOTIFY_REFRESH_TOKEN;
-  return envToken ? { refreshToken: envToken, savedAt: 'env' } : null;
+  return null;
 }
 
 export async function saveSpotifyAuth(auth: SpotifyAuth): Promise<void> {
