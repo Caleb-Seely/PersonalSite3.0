@@ -1,14 +1,11 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import SpotifySection from './spotify-section';
-import StravaWidget from './strava-widget';
-import { Card, CardContent } from "@/components/ui/card";
-import Link from 'next/link';
+import HomeDoorways from './home-doorways';
 import Image from 'next/image';
 import NavMenu from "../components/nav_menu";
 import Footer from "@/components/footer";
 import { colors} from '@/app/styles/colors';
-import { trackNavigationClick, trackDeviceType } from './google-analytics';
+import { trackDeviceType } from './google-analytics';
 import { homeNavLinks } from '@/lib/navigation';
 
 const welcomeMessages = [
@@ -109,115 +106,34 @@ const HeroLayout = () => {
 
         <NavMenu links={homeNavLinks} />
 
-      </div>
-
-      {/* About Section */}
-      <section id="about" className="relative z-20 -mt-16 md:-mt-28 pb-8">
-        <div className="container mx-auto px-2 max-w-7xl">
-           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 relative">
-              
-        {/* Business Card Container (Headshot & Bio together) */}
-        <div className="md:col-span-8 bg-white rounded-xl shadow-lg overflow-hidden">
-        <div className="grid md:grid-cols-2 h-full">
-           
-          {/* Headshot Side */}
-          <div className="relative h-64 md:h-full py-8 md:py-0">
-             <div className="absolute inset-0">
-             <Image 
-             src="/img/headshot-v4.webp" 
-                alt="Headshot" 
+        {/* Floating headshot and tagline, sitting on the fade at the bottom of the hero */}
+        <div className="absolute bottom-8 md:bottom-14 inset-x-0 z-20">
+          <div className="container mx-auto max-w-5xl px-4 flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-6">
+            <div className="relative h-28 w-28 md:h-36 md:w-36 flex-shrink-0 rounded-full overflow-hidden ring-4 ring-black ring-offset-0 outline outline-1 outline-white/25 shadow-2xl">
+              <Image
+                src="/img/headshot-v4-circle.webp"
+                alt="Caleb Seely"
                 fill
-                style={{ objectFit: 'cover', objectPosition: 'center 15%' }}
-             />
-             </div>
+                sizes="144px"
+                priority
+                style={{ objectFit: 'cover' }}
+              />
+            </div>
+            <div className="max-w-2xl sm:pb-2">
+              <p className="font-serif text-2xl md:text-3xl text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">
+                Rooted in Portland. Always chasing the next adventure.
+              </p>
+              <p className="mt-2 text-sm md:text-base text-zinc-300 [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
+                Software engineer and runner, collecting as many experience tokens as I can.
+              </p>
+            </div>
           </div>
-
-          {/* Bio Side */}
-          <div className={`px-4 flex flex-col justify-between ${colors.primary} py-8 md:py-0`}>
-             <div className="space-y-4">
-             <h2 className={`text-2xl font-bold font-serif lg:text-4xl md:text-xl ${colors.accent2}`}>Rooted in Portland</h2>
-             <p className={`text-sm lg:text-sm md:text-xs leading-relaxed ${colors.text}`}>
-                Born and raised in PNW, for college I ventured to the University of Idaho, where I earned a degree in Computer Science, a minor in Mathematics, and a lifetime of memories.
-             </p>
-             <h2 className={`text-2xl font-bold font-serif lg:text-3xl md:text-xl ${colors.accent}`}>
-                Chasing the next adventure. Always
-             </h2>
-             <p className={`text-sm lg:text-sm md:text-xs leading-relaxed ${colors.text}`}>
-                The best stories don&apos;t come from staying inside. Just out here collecting as many experience tokens as I can.
-             </p>
-             </div>
-
-             {/* Anchored to the bottom */}
-             <h2 className={`text-2xl font-bold font-serif lg:text-2xl md:text-xl ${colors.text}`}>
-             Thanks for stopping by!
-             </h2>
-          </div>        
-        </div>
         </div>
 
-        {/* Strava Widget */}
-        <div className="md:col-span-4">
-          <Card className={`h-full ${colors.primary} shadow-lg rounded-xl`}>
-            <CardContent className="p-4">
-              <StravaWidget />
-            </CardContent>
-          </Card>
-        </div>
-
-     </div>
-  </div>
-  </section>
-
-  {/* Spotify Section */}
-  <SpotifySection />
-
-  {/* Projects Section */}
-  <section id="projects" className={`py-8 ${colors.primary}`}>
-    <div className="container mx-auto px-2 max-w-7xl">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {['Pacing', 'Projects', 'Places'].map((type) => {
-          const handleMouseEnter = () => {
-            // Preload Hayward banner when user hovers over Pacing card
-            if (type === 'Pacing') {
-              const img = new window.Image();
-              img.src = '/img/Hayward_Banner.webp';
-            }
-          };
-          
-          return (
-          <Link 
-            key={type} 
-            href={type === 'Pacing' ? '/pacing' : type === 'Projects' 
-                ? '/projects': type === 'Places' 
-                ? '/places' : '#'}
-            className="block h-full"
-            onClick={() => trackNavigationClick(type.toLowerCase(), 'hero_cards')}
-            onMouseEnter={handleMouseEnter}
-          >
-            
-            <Card className={`group relative cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-shadow transition-transform duration-300 h-64 ${colors.secondary}`}>
-              <CardContent className="p-0 h-full relative">
-              <Image 
-                src={`/img/${type}.webp`}
-                alt={type.charAt(0).toUpperCase() + type.slice(1)}
-                fill
-                className="w-full h-full object-cover rounded-lg"
-                quality={75}
-                
-                />
-                <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 rounded-lg transition-all duration-300 flex items-center justify-center">
-                  <span className={`text-2xl font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${colors.accent}`}>
-                    {type.charAt(0).toUpperCase() + type.slice(1)}
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-          );
-        })}
       </div>
-    </div>
-  </section>
+
+      {/* Doorways: Now Playing, Pacing, Projects */}
+      <HomeDoorways />
 
   {/* Footer */}
   <Footer />

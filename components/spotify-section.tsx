@@ -79,10 +79,9 @@ const SpotifySection = () => {
   const track = nowPlaying && nowPlaying.status !== 'offline' ? nowPlaying : null;
 
   return (
-    <section id="spotify" className="bg-gray-900 py-12 text-white">
-      <div className="container mx-auto px-2 max-w-3xl">
-        <div className="bg-gray-800 rounded-lg p-6 md:p-8 shadow-lg border border-gray-700">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-5 flex items-center gap-2">
+    <section id="spotify" className="text-white">
+        <div className="bg-zinc-900 rounded-xl p-4 md:p-5 border border-zinc-800">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3 flex items-center gap-2">
             {nowPlaying?.status === 'playing' ? (
               <>
                 <EqualizerBars />
@@ -102,8 +101,8 @@ const SpotifySection = () => {
           </h3>
 
           {nowPlaying === null ? (
-            <div className="flex items-center gap-6 animate-pulse">
-              <div className="w-24 h-24 bg-gray-700 rounded-md" />
+            <div className="flex items-center gap-4 animate-pulse">
+              <div className="w-16 h-16 bg-gray-700 rounded-md" />
               <div className="flex-1 space-y-3">
                 <div className="h-5 bg-gray-700 rounded w-3/4" />
                 <div className="h-4 bg-gray-700 rounded w-1/2" />
@@ -114,46 +113,45 @@ const SpotifySection = () => {
               href={track.songUrl ?? undefined}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-6"
+              className="group flex items-center gap-4"
               onClick={() => trackSpotifyInteraction('currently_playing_view', `${track.songName} - ${track.artist}`)}
             >
               {track.albumArt ? (
                 <Image
                   src={track.albumArt}
                   alt={`Album art for ${track.songName}`}
-                  width={96}
-                  height={96}
+                  width={64}
+                  height={64}
                   className="rounded-md shadow-md flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
                 />
               ) : (
-                <div className="w-24 h-24 rounded-md bg-gray-700 flex items-center justify-center flex-shrink-0">
-                  <Music className="text-gray-500" size={32} />
+                <div className="w-16 h-16 rounded-md bg-gray-700 flex items-center justify-center flex-shrink-0">
+                  <Music className="text-gray-500" size={24} />
                 </div>
               )}
               <div className="min-w-0">
-                <p className="font-medium text-white text-lg truncate group-hover:text-[#10B981] transition-colors">
+                <p className="font-medium text-white text-base truncate group-hover:text-[#10B981] transition-colors">
                   {track.songName}
                 </p>
-                <p className="text-gray-400 text-base mt-1 truncate">{track.artist}</p>
+                <p className="text-gray-400 text-sm mt-0.5 truncate">{track.artist}</p>
               </div>
             </a>
           ) : (
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-4">
               <Image
                 src="/my-favicon/icon-emerald-30.webp"
                 alt=""
-                width={96}
-                height={96}
+                width={64}
+                height={64}
                 className="rounded-md flex-shrink-0"
               />
               <div className="min-w-0">
-                <p className="font-medium text-white text-lg">Nothing playing right now.</p>
-                <p className="text-gray-400 text-base mt-1">Probably out on a run.</p>
+                <p className="font-medium text-white text-base">Nothing playing right now.</p>
+                <p className="text-gray-400 text-sm mt-0.5">Probably out on a run.</p>
               </div>
             </div>
           )}
         </div>
-      </div>
     </section>
   );
 };

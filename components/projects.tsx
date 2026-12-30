@@ -193,7 +193,7 @@ const ProjectsPage = () => {
       date: new Date('2026-2-08')
     },
    {
-      id: "cameracliick",
+      id: "cameraclick",
       title: "CameraClick Apps",
       tools: ["AI", "Kotlin", "Monkey C"],
       shortDescription: "Native camera control, wirelessly triggered from your wrist",
@@ -206,6 +206,17 @@ const ProjectsPage = () => {
     }
  ];
  
+  // Open a project's popup straight from a link like /projects#team-splits (the home page
+  // uses these). The hash is dropped right away so a reload after closing doesn't reopen it.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const project = id && projects.find((p) => p.id === id);
+    if (!project) return;
+    setSelectedProject(project);
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Sort projects by date (newest first)
   const sortedProjects = [...projects].sort((a, b) => b.date.getTime() - a.date.getTime());
 
