@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { GoogleAnalytics } from "../components/google-analytics";
@@ -49,6 +49,12 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+};
+
+// Keeps the phone's status and navigation bars dark, matching the black pages.
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
