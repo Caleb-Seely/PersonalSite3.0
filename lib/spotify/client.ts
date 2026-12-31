@@ -2,7 +2,7 @@
 // Tokens never leave the server; visitors only ever see the NowPlaying result.
 import { readSpotifyAuth, saveSpotifyAuth } from './token-store';
 
-export const SPOTIFY_SCOPES = ['user-read-currently-playing', 'user-read-recently-played'];
+export const SPOTIFY_SCOPES = ['user-read-currently-playing'];
 
 const TOKEN_URL = 'https://accounts.spotify.com/api/token';
 const API = 'https://api.spotify.com/v1';
@@ -19,7 +19,6 @@ export interface Track {
 
 export type NowPlaying =
   | ({ status: 'playing' } & Track)
-  | ({ status: 'recent'; playedAt: string } & Track)
   | { status: 'offline' };
 
 /** Thrown when Spotify rejects the stored refresh token. The fix is /api/spotify/connect. */
@@ -141,13 +140,7 @@ export async function fetchNowPlaying(): Promise<NowPlaying> {
     throw new Error(`Spotify currently-playing failed: ${current.status}`);
   }
 
-  // Nothing playing (or a podcast): fall back to the last track played.
-  const recent = await spotifyGet(token, '/me/player/recently-played?limit=1');
-  if (recent.ok) {
-    const data = await recent.json();
-    const last = data?.items?.[0];
-    if (last?.track) return { status: 'recent', playedAt: last.played_at, ...toTrack(last.track) };
-  }
+  // Nothing playing (or a podcast): the card shows its not-listening message.
   return { status: 'offline' };
 }
 

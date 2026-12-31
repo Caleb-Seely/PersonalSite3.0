@@ -7,16 +7,6 @@ import type { NowPlaying } from '@/lib/spotify/client';
 
 const POLL_MS = 30_000;
 
-function timeAgo(iso: string): string {
-  const minutes = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60_000));
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes}m ago`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
-  const days = Math.round(hours / 24);
-  return days === 1 ? 'yesterday' : `${days} days ago`;
-}
-
 const BAR_COUNT = 4;
 const randomLevel = () => 0.2 + Math.random() * 0.8;
 
@@ -76,7 +66,7 @@ const SpotifySection = () => {
     };
   }, []);
 
-  const track = nowPlaying && nowPlaying.status !== 'offline' ? nowPlaying : null;
+  const track = nowPlaying?.status === 'playing' ? nowPlaying : null;
 
   return (
     <section id="spotify" className="text-white">
@@ -86,11 +76,6 @@ const SpotifySection = () => {
               <>
                 <EqualizerBars />
                 <span className="text-[#10B981]">Now playing</span>
-              </>
-            ) : nowPlaying?.status === 'recent' ? (
-              <>
-                <Music className="text-[#10B981]" size={16} />
-                Last played · {timeAgo(nowPlaying.playedAt)}
               </>
             ) : (
               <>
@@ -146,8 +131,8 @@ const SpotifySection = () => {
                 className="rounded-md flex-shrink-0"
               />
               <div className="min-w-0">
-                <p className="font-medium text-white text-base">Nothing playing right now.</p>
-                <p className="text-gray-400 text-sm mt-0.5">Probably out on a run.</p>
+                <p className="font-medium text-white text-base">I&apos;m probably reading a book right now.</p>
+                <p className="text-gray-400 text-sm mt-0.5">Probably reading John Green.</p>
               </div>
             </div>
           )}
