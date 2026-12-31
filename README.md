@@ -22,7 +22,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 The card reads your Spotify playback through `/api/spotify/now-playing`. The refresh token lives in
 Netlify Blobs (store `spotify`, key `auth`), or in `.spotify-auth.local.json` under `next dev`.
 
-**If the card is stuck on "I'm probably reading a book right now" while music is playing**, Spotify has probably revoked the token
+**If the card is stuck on "I'm not listening to anything right now" while music is playing**, Spotify has probably revoked the token
 (password change, "sign out everywhere", or removing the app's access). To fix it, open:
 
     https://calebseely.com/api/spotify/connect?key=<SPOTIFY_CONNECT_KEY>
