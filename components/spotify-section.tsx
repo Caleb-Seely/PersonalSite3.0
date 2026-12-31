@@ -130,10 +130,7 @@ const SpotifySection = () => {
                 height={64}
                 className="rounded-md flex-shrink-0"
               />
-              <div className="min-w-0">
-                <p className="font-medium text-white text-base">I&apos;m probably reading a book right now.</p>
-                <p className="text-gray-400 text-sm mt-0.5">Probably reading John Green.</p>
-              </div>
+              <p className="min-w-0 font-medium text-white text-base">I&apos;m probably reading a book right now.</p>
             </div>
           )}
         </div>
