@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { tw, transitions } from '@/app/styles/theme/utils';
@@ -19,6 +19,24 @@ interface NavMenuProps {
 
 const NavMenu: React.FC<NavMenuProps> = ({ links }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Close the menu on a press anywhere outside it. The toggle button is
+  // excluded because its own click handler already closes the menu.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (menuRef.current?.contains(target) || buttonRef.current?.contains(target)) return;
+      setIsMenuOpen(false);
+    };
+
+    // Capture phase, so page content that stops propagation can't block it.
+    document.addEventListener('pointerdown', handlePointerDown, true);
+    return () => document.removeEventListener('pointerdown', handlePointerDown, true);
+  }, [isMenuOpen]);
 
   return (
     <>
@@ -26,6 +44,7 @@ const NavMenu: React.FC<NavMenuProps> = ({ links }) => {
       <div className={`fixed top-0 w-full p-4 flex justify-between items-center z-40 `}>
         <div className={`text-2xl font-bold ${tw.text('accent')}`}>CS</div>
         <button
+          ref={buttonRef}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           onKeyDown={(e) => {
             if (e.key === 'Escape' && isMenuOpen) {
@@ -43,6 +62,7 @@ const NavMenu: React.FC<NavMenuProps> = ({ links }) => {
       {/* Menu Items */}
       {isMenuOpen && (
         <div
+          ref={menuRef}
           className={`fixed top-16 right-4 ${tw.bg('primary')} ${tw.bgWithOpacity('primary', 'heavy')} z-40 rounded-lg shadow-lg p-4`}
           role="navigation"
           aria-label="Main navigation"
